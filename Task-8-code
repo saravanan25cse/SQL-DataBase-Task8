@@ -1,0 +1,12 @@
+SELECT *
+FROM students_person1
+WHERE department = 'CSE'
+LIMIT 8;
+
+CREATE INDEX idx_person1_department
+ON students_person1(department);
+
+SELECT *
+FROM students_person1
+WHERE department = 'CSE'
+LIMIT 8;
