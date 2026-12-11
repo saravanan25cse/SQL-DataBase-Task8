@@ -1,0 +1,38 @@
+CREATE TABLE students_person1 (
+    student_id INTEGER PRIMARY KEY,
+    student_name TEXT,
+    department TEXT,
+    marks INTEGER,
+    city TEXT
+);
+
+WITH RECURSIVE nums(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM nums WHERE n < 1000000
+)
+INSERT INTO students_person1
+SELECT
+    n,
+    CASE n % 6
+        WHEN 0 THEN 'Arun'
+        WHEN 1 THEN 'Karthik'
+        WHEN 2 THEN 'Priya'
+        WHEN 3 THEN 'Divya'
+        WHEN 4 THEN 'Sanjay'
+        ELSE 'Nithya'
+    END,
+    CASE n % 4
+        WHEN 0 THEN 'CSE'
+        WHEN 1 THEN 'ECE'
+        WHEN 2 THEN 'IT'
+        ELSE 'AIDS'
+    END,
+    60 + (n % 41),
+    CASE n % 4
+        WHEN 0 THEN 'Chennai'
+        WHEN 1 THEN 'Erode'
+        WHEN 2 THEN 'Salem'
+        ELSE 'Madurai'
+    END
+FROM nums;
