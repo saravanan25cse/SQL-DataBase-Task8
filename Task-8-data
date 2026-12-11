@@ -1,0 +1,12 @@
+EXPLAIN QUERY PLAN
+SELECT * FROM students_person1
+WHERE department = 'AIDS';
+
+
+CREATE INDEX idx_person1_department
+ON students_person1(department);
+
+
+EXPLAIN QUERY PLAN
+SELECT * FROM students_person1
+WHERE department = 'CSE';
